@@ -15,7 +15,7 @@ public class Main {
         try {
             datosProducto();
             eliminarProductosCaducados();
-            JOptionPane.showMessageDialog(null,"Los productos no caducados son: "+productosNoCaducados);
+            JOptionPane.showMessageDialog(null, "Los productos no caducados son: " + productosNoCaducados);
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e.getMessage() + e.getClass(), "Error", JOptionPane.ERROR_MESSAGE);
         }
@@ -26,7 +26,7 @@ public class Main {
         fechas = new ArrayDeque<>();
         productosNoCaducados = new ArrayDeque<>();
         fechasNoCaducados = new ArrayDeque<>();
-        
+
     }
 
     public static void datosProducto() throws Exception {
@@ -67,8 +67,8 @@ public class Main {
             }
         } while (error);
     }
-    
-    public static void eliminarProductosCaducados(){
+
+    public static void eliminarProductosCaducados() {
         while (!productos.isEmpty()) {
             if (fechas.peek().isBefore(LocalDate.now())) {
                 productos.poll();
